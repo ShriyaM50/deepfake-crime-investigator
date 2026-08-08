@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', Courier, monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Cyber Forensics Layout Classes */
+.cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glow-blue {
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
+.glow-red {
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+
+.blink {
+  animation: blink-anim 1.5s infinite step-end;
+}
+
+@keyframes blink-anim {
+  from, to { border-color: transparent }
+  50% { border-color: currentColor }
+}
+
+/* Custom typewriter style typing indicator */
+.terminal-cursor::after {
+  content: '█';
+  animation: blink-cursor 0.8s infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Animated Vertical Laser Scanner */
+.laser-scanner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #06b6d4, #f97316, #06b6d4, transparent);
+  box-shadow: 0 0 8px #06b6d4, 0 0 15px #f97316;
+  animation: laser-scan 3s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes laser-scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* Bounding box animation effects */
+.glowing-box-cyan {
+  border: 2px solid #06b6d4;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+  transition: all 0.2s ease-out;
+}
+
+.glowing-box-orange {
+  border: 2px dashed #f97316;
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.6);
+  transition: all 0.2s ease-out;
+}
+
+/* Pipeline timeline animation pulses */
+.pulse-glow-cyan {
+  box-shadow: 0 0 8px #06b6d4;
+  animation: pulse-cyan 1.5s infinite;
+}
+
+@keyframes pulse-cyan {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Print CSS override for standard PDF download */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    background: white !important;
+    border: 1px solid #e4e4e7 !important;
+    box-shadow: none !important;
+    color: black !important;
+  }
+  .print-text-dark {
+    color: #18181b !important;
+  }
+  .print-header {
+    border-bottom: 2px solid #09090b !important;
+  }
+}
